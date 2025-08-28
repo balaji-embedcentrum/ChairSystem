@@ -1,0 +1,51 @@
+use featureset HeightAdjustableChairFeatures
+
+hdef variantset ElectricChairVariant
+  name "Electric Height Adjustment Chair Variant"
+  description "Chair configuration variant featuring electric height adjustment system with advanced ergonomic and premium safety features"
+  owner "Electric Variant Engineering Team"
+  tags "electric-variant", "height-adjustment", "motor-driven", "advanced-safety"
+
+  extends ref feature CoreChairFeatures mandatory selected
+    extends ref feature ChairBase mandatory selected
+      extends ref feature WheelSystem mandatory selected
+      extends ref feature BaseStabilization mandatory selected
+    extends ref feature HeightAdjustmentSystem mandatory selected
+      extends ref feature PneumaticSystem alternative
+      extends ref feature ElectricSystem alternative selected
+        extends ref feature MotorType alternative selected
+        extends ref feature HighSpeedMotorType alternative
+        extends ref feature ControlInterface alternative 
+          extends ref feature BasicButtonControl mandatory selected
+          extends ref feature AdvancedDigitalControl optional selected
+    extends ref feature SeatingSystem mandatory selected
+      extends ref feature SeatPadding mandatory selected
+      extends ref feature BackrestSupport mandatory selected
+
+  extends ref feature ErgonomicFeatures mandatory selected
+    extends ref feature LumbarSupport optional selected
+      extends ref feature LumbarAdjustment or selected
+      extends ref feature AutomaticLumbar or
+    extends ref feature ArmrestSystem optional selected
+      extends ref feature ArmrestHeight or selected
+      extends ref feature ArmrestWidth or selected
+      extends ref feature FixedArmrests or
+    extends ref feature TiltMechanism optional selected
+      extends ref feature TiltTension mandatory selected
+      extends ref feature TiltLock mandatory selected
+
+  extends ref feature SafetyFeatures mandatory selected
+    extends ref feature SystemSpecificSafety alternative
+    extends ref feature ElectricSafety alternative selected
+      extends ref feature OverloadProtection mandatory selected
+      extends ref feature EmergencyStop mandatory selected
+      extends ref feature PowerFailureSafety mandatory selected
+    extends ref feature UniversalSafety alternative
+
+  extends ref feature MaterialFeatures mandatory selected
+    extends ref feature UpholsteryOptions or
+    extends ref feature LeatherOptions or selected
+    extends ref feature MeshOptions or
+    extends ref feature ColorOptions or selected
+      extends ref feature StandardColors mandatory selected
+      extends ref feature CustomColors mandatory selected

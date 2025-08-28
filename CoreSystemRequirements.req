@@ -1,0 +1,77 @@
+use functionset ChairSystemFunctions
+
+hdef requirementset CoreSystemRequirements
+  name "Chair Core System Requirements"
+  description "Fundamental requirements for chair system initialization, synchronization, and core functionality"
+  owner "Core Systems Requirements Team"
+  tags "core-requirements", "system-initialization", "synchronization", "safety"
+  safetylevel ASIL-A
+
+  def requirement REQ_CORE_001
+    name "System Initialization Performance"
+    description "WHEN the chair system is powered on THE system SHALL complete initialization within 5 seconds AND perform all safety checks"
+    rationale "Fast startup time ensures user productivity and immediate safety verification"
+    verificationcriteria "System timing tests with power-on to ready state measurement under normal and stressed conditions"
+    status approved
+    reqtype functional
+    owner "System Initialization Team"
+    safetylevel ASIL-A
+    implements ref function InitializeChairSystem
+    when ref config c_CoreChairFeatures
+
+    def requirement REQ_CORE_001_1
+      name "Safety Check Completeness"
+      description "DURING system initialization THE system SHALL verify operational status of all safety-critical components"
+      rationale "Comprehensive safety verification prevents operation with compromised safety systems"
+      verificationcriteria "Verification of safety check sequence execution and fault detection capability"
+      status approved
+      reqtype safety
+      owner "Safety Verification Team"
+      safetylevel ASIL-A
+      implements ref function InitializeChairSystem
+      when ref config c_CoreChairFeatures
+
+    def requirement REQ_CORE_001_2
+      name "Baseline Configuration Establishment"
+      description "AFTER successful initialization THE system SHALL establish operational baseline configuration for all adjustable components"
+      rationale "Consistent baseline ensures predictable chair behavior and user experience"
+      verificationcriteria "Verification of baseline position accuracy and repeatability across multiple initialization cycles"
+      status approved
+      reqtype functional
+      owner "Configuration Team"
+      implements ref function InitializeChairSystem
+      when ref config c_CoreChairFeatures
+
+  def requirement REQ_CORE_002
+    name "Component Synchronization"
+    description "WHEN multiple chair systems operate simultaneously THE synchronization function SHALL coordinate operations within 100ms"
+    rationale "Coordinated operation prevents conflicts and ensures smooth integrated functionality"
+    verificationcriteria "Multi-system coordination testing with timing verification and conflict resolution validation"
+    status approved
+    reqtype non-functional
+    owner "System Integration Team"
+    safetylevel ASIL-A
+    implements ref function SynchronizeSystemComponents
+    when ref config c_CoreChairFeatures
+
+  def requirement REQ_CORE_003
+    name "Factory Reset Capability"
+    description "WHEN factory reset is initiated THE system SHALL restore all settings to default values within 10 seconds"
+    rationale "Factory reset provides troubleshooting capability and prepares chair for new user configuration"
+    verificationcriteria "Reset operation timing and completeness verification with setting restoration validation"
+    status approved
+    reqtype functional
+    owner "Reset Management Team"
+    implements ref function ExecuteFactoryReset
+    when ref config c_CoreChairFeatures_HeightAdjustmentSystem
+
+  def requirement REQ_CORE_004
+    name "Maintenance Schedule Management"
+    description "THE system SHALL track usage patterns and generate maintenance notifications based on predetermined thresholds"
+    rationale "Proactive maintenance prevents failures and extends chair operational life"
+    verificationcriteria "Usage tracking accuracy and notification timing verification under various usage scenarios"
+    status approved
+    reqtype non-functional
+    owner "Maintenance Management Team"
+    implements ref function ManageMaintenanceSchedule
+    when ref config c_CoreChairFeatures

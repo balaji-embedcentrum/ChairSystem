@@ -1,0 +1,54 @@
+use variantset ElectricChairVariant
+
+hdef configset ElectricChairVariantConfig
+  name "ElectricChairVariant Configuration Set"
+  description "Auto-generated configuration from ElectricChairVariant.vml variant model selections"
+  owner "Product Engineering"
+  generatedfrom ref variantset ElectricChairVariant
+  generatedat "2025-08-24T23:18:23.661Z"
+  tags "variant", "config", "auto-generated"
+
+  def config c_CoreChairFeatures 1
+  def config c_CoreChairFeatures_ChairBase 1
+  def config c_CoreChairFeatures_ChairBase_WheelSystem 1
+  def config c_CoreChairFeatures_ChairBase_BaseStabilization 1
+  def config c_CoreChairFeatures_HeightAdjustmentSystem 1
+  def config c_CoreChairFeatures_HeightAdjustmentSystem_PneumaticSystem 0
+  def config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem 1
+  def config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem_MotorType 1
+  def config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem_HighSpeedMotorType 0
+  def config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem_ControlInterface 1
+  def config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem_ControlInterface_BasicButtonControl 1
+  def config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem_ControlInterface_AdvancedDigitalControl 1
+  def config c_CoreChairFeatures_SeatingSystem 1
+  def config c_CoreChairFeatures_SeatingSystem_SeatPadding 1
+  def config c_CoreChairFeatures_SeatingSystem_BackrestSupport 1
+  def config c_ErgonomicFeatures 1
+  def config c_ErgonomicFeatures_LumbarSupport 1
+  def config c_ErgonomicFeatures_LumbarSupport_LumbarAdjustment 1
+  def config c_ErgonomicFeatures_LumbarSupport_AutomaticLumbar 0
+  def config c_ErgonomicFeatures_ArmrestSystem 1
+  def config c_ErgonomicFeatures_ArmrestSystem_ArmrestHeight 1
+  def config c_ErgonomicFeatures_ArmrestSystem_ArmrestWidth 1
+  def config c_ErgonomicFeatures_ArmrestSystem_FixedArmrests 0
+  def config c_ErgonomicFeatures_TiltMechanism 1
+  def config c_ErgonomicFeatures_TiltMechanism_TiltTension 1
+  def config c_ErgonomicFeatures_TiltMechanism_TiltLock 1
+  def config c_SafetyFeatures 1
+  def config c_SafetyFeatures_SystemSpecificSafety 0
+  def config c_SafetyFeatures_ElectricSafety 1
+  def config c_SafetyFeatures_ElectricSafety_OverloadProtection 1
+  def config c_SafetyFeatures_ElectricSafety_EmergencyStop 1
+  def config c_SafetyFeatures_ElectricSafety_PowerFailureSafety 1
+  def config c_SafetyFeatures_UniversalSafety 0
+  def config c_MaterialFeatures 1
+  def config c_MaterialFeatures_UpholsteryOptions 0
+  def config c_MaterialFeatures_LeatherOptions 1
+  def config c_MaterialFeatures_MeshOptions 0
+  def config c_MaterialFeatures_ColorOptions 1
+  def config c_MaterialFeatures_ColorOptions_StandardColors 1
+  def config c_MaterialFeatures_ColorOptions_CustomColors 1
+
+// This file was auto-generated from ElectricChairVariant.vml
+// Configuration values: 1 = enabled, 0 = disabled
+// Do not edit manually - regenerate from variant model instead

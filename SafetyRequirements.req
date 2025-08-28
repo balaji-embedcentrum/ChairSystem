@@ -1,0 +1,128 @@
+use functionset ChairSystemFunctions
+
+hdef requirementset SafetyRequirements
+  name "Chair Safety System Requirements"
+  description "Critical safety requirements for pneumatic pressure monitoring, electric safety, emergency systems, and stability control"
+  owner "Safety Requirements Engineering Team"
+  tags "safety-requirements", "pressure-safety", "electric-safety", "emergency-systems", "stability"
+  safetylevel ASIL-A
+
+  def requirement REQ_SAFETY_001
+    name "Pneumatic Pressure Safety Monitoring"
+    description "THE pneumatic pressure monitoring system SHALL continuously monitor pressure and activate relief mechanisms when pressure exceeds 110% of nominal operating pressure"
+    rationale "Pressure relief prevents catastrophic failure and ensures user safety during normal and abnormal operations"
+    verificationcriteria "Pressure monitoring accuracy verification and relief activation testing under over-pressure conditions"
+    status approved
+    reqtype safety
+    owner "Pneumatic Safety Team"
+    safetylevel ASIL-A
+    implements ref function MonitorPneumaticPressure
+    when ref config c_SafetyFeatures_SystemSpecificSafety_PressureRelief
+
+    def requirement REQ_SAFETY_001_1
+      name "Advanced Pressure Relief Response Time"
+      description "WHEN over-pressure condition is detected THE advanced pressure relief system SHALL activate within 50ms"
+      rationale "Rapid relief response prevents pressure buildup that could cause system damage or injury"
+      verificationcriteria "Relief system response timing measurement under various over-pressure scenarios"
+      status approved
+      reqtype safety
+      owner "Advanced Safety Team"
+      safetylevel ASIL-A
+      implements ref function ExecuteAdvancedPressureRelief
+      when ref config c_SafetyFeatures_SystemSpecificSafety_AdvancedPressureRelief
+
+    def requirement REQ_SAFETY_001_2
+      name "Pressure Relief Notification"
+      description "WHEN pressure relief is activated THE system SHALL provide immediate visual and audible alerts to the user"
+      rationale "User notification enables appropriate response and prevents continued unsafe operation"
+      verificationcriteria "Alert activation timing and effectiveness testing"
+      status approved
+      reqtype interface
+      owner "User Alert Team"
+      safetylevel ASIL-A
+      implements ref function ExecuteAdvancedPressureRelief
+      when ref config c_SafetyFeatures_SystemSpecificSafety_AdvancedPressureRelief
+
+  def requirement REQ_SAFETY_002
+    name "Electric Motor Overload Protection"
+    description "THE motor protection system SHALL monitor current and temperature continuously and shut down motor when current exceeds 150% of rated or temperature exceeds 85°C"
+    rationale "Overload protection prevents motor damage and potential fire hazards"
+    verificationcriteria "Current and temperature monitoring accuracy with protection activation verification"
+    status approved
+    reqtype safety
+    owner "Motor Protection Team"
+    safetylevel ASIL-A
+    implements ref function ProtectMotorFromOverload
+    when ref config c_SafetyFeatures_ElectricSafety
+
+  def requirement REQ_SAFETY_003
+    name "Emergency Stop Response"
+    description "WHEN emergency stop is activated THE electric motor SHALL halt within 100ms and remain locked until manually reset"
+    rationale "Immediate motor stop prevents injury and provides fail-safe operation capability"
+    verificationcriteria "Emergency stop response timing and lock verification under various operating conditions"
+    status approved
+    reqtype safety
+    owner "Emergency Stop Team"
+    safetylevel ASIL-A
+    implements ref function ExecuteEmergencyStop
+    when ref config c_SafetyFeatures_ElectricSafety
+
+  def requirement REQ_SAFETY_004
+    name "Power Failure Management"
+    description "WHEN power failure occurs THE system SHALL retain current position and safely transition to manual operation mode"
+    rationale "Position retention and safe transition prevent unexpected chair movement during power loss"
+    verificationcriteria "Power failure response testing with position retention and mode transition verification"
+    status approved
+    reqtype safety
+    owner "Power Management Team"
+    safetylevel ASIL-A
+    implements ref function ManagePowerFailure
+    when ref config c_SafetyFeatures_ElectricSafety
+
+  def requirement REQ_SAFETY_005
+    name "Weight Limit Enforcement"
+    description "THE weight monitoring system SHALL detect loads exceeding 150kg and prevent operation when weight limit is exceeded"
+    rationale "Weight limit enforcement prevents structural failure and ensures safe operation within design parameters"
+    verificationcriteria "Weight detection accuracy and operation prevention verification at and above weight limits"
+    status approved
+    reqtype safety
+    owner "Weight Monitoring Team"
+    safetylevel ASIL-A
+    implements ref function EnforceWeightLimits
+    when ref config c_SafetyFeatures_UniversalSafety
+
+  def requirement REQ_SAFETY_006
+    name "Stability Control System"
+    description "THE stability control system SHALL monitor chair balance continuously and prevent tipping by limiting adjustment range when instability is detected"
+    rationale "Active stability control prevents chair tipping and ensures user safety during all operating conditions"
+    verificationcriteria "Stability monitoring accuracy and adjustment limitation verification under various load distributions"
+    status approved
+    reqtype safety
+    owner "Stability Control Team"
+    safetylevel ASIL-A
+    implements ref function ControlStabilitySystem
+    when ref config c_SafetyFeatures_UniversalSafety
+
+  def requirement REQ_SAFETY_007
+    name "Base Stability Monitoring"
+    description "THE base monitoring system SHALL continuously verify five-point base stability and detect weight distribution anomalies"
+    rationale "Continuous base monitoring ensures structural integrity and prevents stability-related failures"
+    verificationcriteria "Base stability monitoring accuracy and anomaly detection verification"
+    status approved
+    reqtype safety
+    owner "Safety Team"
+    safetylevel ASIL-A
+    implements ref function MonitorStabilitySystem
+    when ref config c_SafetyFeatures_UniversalSafety
+
+  def requirement REQ_SAFETY_008
+    name "Safety Diagnostics Execution"
+    description "THE safety diagnostic system SHALL execute comprehensive safety checks every 24 hours and during each system startup"
+    rationale "Regular safety diagnostics ensure continued safe operation and early detection of potential failures"
+    verificationcriteria "Diagnostic execution timing and completeness verification with fault injection testing"
+    status approved
+    reqtype safety
+    owner "Safety Diagnostics Team"
+    safetylevel ASIL-A
+    implements ref function PerformSafetyDiagnostics
+    when ref config c_SafetyFeatures

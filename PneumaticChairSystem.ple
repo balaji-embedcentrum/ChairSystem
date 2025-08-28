@@ -1,0 +1,10 @@
+hdef productline HeightAdjustableChairProductLine
+  name "Height Adjustable Chair Product Line"
+  description "Comprehensive height adjustable chair system product line covering pneumatic and electric actuation solutions for office, gaming, and professional environments"
+  owner "Chair Systems Engineering Team"
+  domain "ergonomic-seating", "height-adjustment", "pneumatic-systems", "electric-systems", "office-furniture"
+  compliance "ANSI/BIFMA X5.1", "EN 1335", "ISO 9001", "GREENGUARD Gold", "IEC 60601"
+  firstrelease "2026-02-01"
+  tags "height-adjustable-chair", "pneumatic", "electric", "ergonomic", "office-furniture", "safety-certified"
+  safetylevel ASIL-A
+  region "Global", "North America", "Europe", "Asia-Pacific"

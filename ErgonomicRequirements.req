@@ -1,0 +1,140 @@
+use functionset ChairSystemFunctions
+
+hdef requirementset ErgonomicRequirements
+  name "Chair Ergonomic System Requirements"
+  description "Comprehensive ergonomic requirements for seat comfort, backrest support, lumbar adjustment, armrest control, and tilt mechanisms"
+  owner "Ergonomic Requirements Team"
+  tags "ergonomic-requirements", "comfort", "lumbar-support", "armrest", "tilt-control"
+  safetylevel ASIL-A
+
+  def requirement REQ_ERGO_001
+    name "Seat Padding Adjustment Performance"
+    description "THE seat padding adjustment system SHALL provide firmness control across 10 discrete levels with ±5% consistency"
+    rationale "Adjustable firmness accommodates diverse user preferences and body types for optimal comfort"
+    verificationcriteria "Firmness level accuracy and consistency testing across multiple adjustment cycles"
+    status approved
+    reqtype functional
+    owner "Comfort Systems Team"
+    implements ref function AdjustSeatPadding
+    when ref config c_CoreChairFeatures_SeatingSystem_SeatPadding
+
+  def requirement REQ_ERGO_002
+    name "Backrest Position Control"
+    description "THE backrest control system SHALL adjust angle from 85° to 120° with ±1° accuracy and smooth 2°/second movement"
+    rationale "Precise backrest adjustment supports proper spinal alignment and reduces back strain"
+    verificationcriteria "Angle accuracy measurement and movement smoothness verification across full range"
+    status approved
+    reqtype functional
+    owner "Backrest Control Team"
+    implements ref function ControlBackrestPosition
+    when ref config c_CoreChairFeatures_SeatingSystem_BackrestSupport
+
+  def requirement REQ_ERGO_003
+    name "Lumbar Support Adjustment"
+    description "THE lumbar support system SHALL provide height adjustment from 180mm to 250mm above seat surface with ±2mm accuracy"
+    rationale "Adjustable lumbar support accommodates various user heights and provides proper lower back support"
+    verificationcriteria "Lumbar position accuracy and adjustment range verification with user anthropometry validation"
+    status approved
+    reqtype functional
+    owner "Lumbar Control Team"
+    implements ref function AdjustLumbarSupport
+    when ref config c_ErgonomicFeatures_LumbarSupport
+
+    def requirement REQ_ERGO_003_1
+      name "Manual Lumbar Input Processing"
+      description "WHEN manual lumbar adjustment is initiated THE system SHALL respond within 200ms with smooth position changes"
+      rationale "Responsive manual control provides immediate feedback and intuitive user experience"
+      verificationcriteria "Input response timing and movement smoothness verification"
+      status approved
+      reqtype functional
+      owner "Lumbar Input Team"
+      implements ref function ProcessLumbarInput
+      when ref config c_ErgonomicFeatures_LumbarSupport_LumbarAdjustment
+
+    def requirement REQ_ERGO_003_2
+      name "Automatic Lumbar Position Adjustment"
+      description "THE automatic lumbar system SHALL detect user posture changes within 5 seconds and adjust support accordingly"
+      rationale "Automatic adjustment maintains optimal lumbar support as user posture changes throughout the day"
+      verificationcriteria "Posture detection accuracy and adjustment response timing verification"
+      status approved
+      reqtype functional
+      owner "Automatic Lumbar Team"
+      implements ref function AutoAdjustLumbarPosition
+      when ref config c_ErgonomicFeatures_LumbarSupport_AutomaticLumbar
+
+  def requirement REQ_ERGO_004
+    name "Armrest Height Control"
+    description "THE armrest height control SHALL adjust from 200mm to 320mm above seat surface with ±3mm accuracy"
+    rationale "Adjustable armrest height accommodates various user arm lengths and desk heights for proper ergonomic positioning"
+    verificationcriteria "Height adjustment accuracy and range verification with ergonomic positioning validation"
+    status approved
+    reqtype functional
+    owner "Armrest Height Team"
+    implements ref function ControlArmrestHeight
+    when ref config c_ErgonomicFeatures_ArmrestSystem_ArmrestHeight
+
+  def requirement REQ_ERGO_005
+    name "Armrest Width Control"
+    description "THE armrest width control SHALL adjust spacing from 400mm to 550mm center-to-center with ±5mm accuracy"
+    rationale "Adjustable armrest spacing accommodates different user shoulder widths for comfortable arm support"
+    verificationcriteria "Width adjustment accuracy and spacing verification with user anthropometry validation"
+    status approved
+    reqtype functional
+    owner "Armrest Width Team"
+    implements ref function ControlArmrestWidth
+    when ref config c_ErgonomicFeatures_ArmrestSystem_ArmrestWidth
+
+  def requirement REQ_ERGO_006
+    name "Tilt Mechanism Control"
+    description "THE tilt mechanism SHALL provide smooth seat angle adjustment from -5° to +15° with continuous locking capability"
+    rationale "Smooth tilt adjustment with locking enables comfortable reclining positions and active sitting support"
+    verificationcriteria "Tilt angle accuracy and smoothness verification with locking mechanism testing"
+    status approved
+    reqtype functional
+    owner "Tilt Control Team"
+    implements ref function ManageTiltMechanism
+    when ref config c_ErgonomicFeatures_TiltMechanism
+
+    def requirement REQ_ERGO_006_1
+      name "Tilt Tension Adjustment"
+      description "THE tilt tension system SHALL provide adjustable resistance across 8 levels to accommodate user weight from 45kg to 150kg"
+      rationale "Adjustable tension accommodates different user weights for comfortable and controlled tilt operation"
+      verificationcriteria "Tension level accuracy and weight accommodation verification"
+      status approved
+      reqtype functional
+      owner "Tension Control Team"
+      implements ref function AdjustTiltTension
+      when ref config c_ErgonomicFeatures_TiltMechanism_TiltTension
+
+    def requirement REQ_ERGO_006_2
+      name "Tilt Lock Engagement"
+      description "THE tilt lock mechanism SHALL engage and disengage within 500ms with positive confirmation feedback"
+      rationale "Quick lock engagement with feedback ensures user confidence in locked position security"
+      verificationcriteria "Lock engagement timing and feedback verification across multiple angles"
+      status approved
+      reqtype functional
+      owner "Lock Control Team"
+      implements ref function EngageTiltLock
+      when ref config c_ErgonomicFeatures_TiltMechanism_TiltLock
+
+  def requirement REQ_ERGO_007
+    name "Wheel System Calibration"
+    description "THE wheel calibration system SHALL adjust rolling resistance to provide smooth movement requiring maximum 30N force"
+    rationale "Proper wheel calibration ensures easy chair mobility while preventing unintended movement"
+    verificationcriteria "Rolling resistance measurement and force requirement verification on various floor surfaces"
+    status approved
+    reqtype functional
+    owner "Mobility Systems Team"
+    implements ref function CalibrateWheelSystem
+    when ref config c_CoreChairFeatures_ChairBase_WheelSystem
+
+  def requirement REQ_ERGO_008
+    name "Ergonomic Settings Optimization"
+    description "THE optimization system SHALL analyze user preferences and automatically suggest ergonomic improvements based on usage patterns"
+    rationale "Intelligent optimization helps users achieve better ergonomic positioning and reduces discomfort"
+    verificationcriteria "Optimization algorithm effectiveness and suggestion accuracy verification"
+    status approved
+    reqtype functional
+    owner "Ergonomic Optimization Team"
+    implements ref function OptimizeErgonomicSettings
+    when ref config c_ErgonomicFeatures

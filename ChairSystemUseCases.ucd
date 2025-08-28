@@ -1,0 +1,46 @@
+use functionset ChairSystemFunctions
+use featureset HeightAdjustableChairFeatures
+
+hdef usecaseset ChairSystemUseCases
+  name "Height Adjustable Chair Use Cases"
+  description """
+    Use case model describing interactions between users and the height adjustable chair system,
+    covering all major functionalities from adjustment to maintenance.
+    """
+  owner "Systems Engineering Team"
+  tags "use-cases", "chair-system", "user-interactions"
+
+  def actor User
+    name "Chair User"
+    description "Primary user of the chair, interacts with adjustment and comfort features."
+    actortype primary
+
+  def actor MaintenanceTechnician
+    name "Maintenance Technician"
+    description "Secondary actor responsible for maintenance, diagnostics, and resets."
+    actortype secondary
+
+  def usecase AdjustChairHeight
+    name "Adjust Chair Height"
+    description "User adjusts the vertical height of the chair using either pneumatic or electric controls and can manage saved position presets."
+    associated ref actor User
+    includes ref function ExecutePneumaticHeightAdjustment
+    includes ref function ExecuteElectricHeightAdjustment
+    includes ref function ManageMemoryPositions
+
+  def usecase ConfigureErgonomics
+    name "Configure Ergonomic Settings"
+    description "User adjusts various ergonomic features for optimal comfort, including lumbar, armrests, and seat tilt."
+    associated ref actor User
+    includes ref function AdjustLumbarSupport
+    includes ref function ControlArmrestHeight
+    includes ref function ControlArmrestWidth
+    includes ref function ManageTiltMechanism
+
+  def usecase PerformMaintenance
+    name "Perform Chair Maintenance"
+    description "Technician performs diagnostics, resets, and manages the maintenance schedule."
+    associated ref actor MaintenanceTechnician
+    includes ref function PerformSafetyDiagnostics
+    includes ref function ExecuteFactoryReset
+    includes ref function ManageMaintenanceSchedule

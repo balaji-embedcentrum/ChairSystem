@@ -1,0 +1,112 @@
+use functionset ChairSystemFunctions
+use featureset HeightAdjustableChairFeatures
+
+hdef requirementset HeightAdjustmentRequirements
+  name "Height Adjustment System Requirements"
+  description "Comprehensive requirements for pneumatic and electric height adjustment systems including performance, safety, and user interface specifications"
+  owner "Height Adjustment Requirements Team"
+  tags "height-adjustment", "pneumatic", "electric", "performance", "safety"
+  safetylevel ASIL-A
+
+  def requirement REQ_HEIGHT_001
+    name "Pneumatic Height Adjustment Performance"
+    description "WHEN user activates pneumatic height control THE chair SHALL adjust height smoothly at 25mm/second with ±2mm positioning accuracy"
+    rationale "Smooth adjustment speed with precise positioning ensures optimal user experience and comfort"
+    verificationcriteria "Height adjustment speed measurement and positioning accuracy testing across full adjustment range"
+    status approved
+    reqtype functional
+    owner "Pneumatic Control Team"
+    safetylevel ASIL-A
+    implements ref function ExecutePneumaticHeightAdjustment
+    when ref config c_CoreChairFeatures_HeightAdjustmentSystem_PneumaticSystem
+
+    def requirement REQ_HEIGHT_001_1
+      name "Pneumatic Control Input Response"
+      description "WHEN pneumatic control lever is activated THE system SHALL respond within 100ms with proportional cylinder movement"
+      rationale "Immediate response provides intuitive user control and prevents user confusion"
+      verificationcriteria "Input response timing measurement and proportional control validation"
+      status approved
+      reqtype functional
+      owner "Input Processing Team"
+      implements ref function ProcessPneumaticControlInput
+      when ref config c_CoreChairFeatures_HeightAdjustmentSystem_PneumaticSystem_ControlMechanism
+
+    def requirement REQ_HEIGHT_001_2
+      name "Quick Release Adjustment Speed"
+      description "WHEN quick release mechanism is engaged THE chair SHALL adjust height at 50mm/second minimum"
+      rationale "Rapid adjustment capability enables quick user adaptation and improved productivity"
+      verificationcriteria "Quick release speed measurement and repeatability testing"
+      status approved
+      reqtype functional
+      owner "Quick Release Team"
+      implements ref function ExecuteQuickReleaseAdjustment
+      when ref config c_CoreChairFeatures_HeightAdjustmentSystem_PneumaticSystem_ControlMechanism_QuickReleaseControl
+
+  def requirement REQ_HEIGHT_002
+    name "Electric Height Adjustment Performance"
+    description "WHEN user activates electric height control THE chair SHALL adjust height smoothly at 30mm/second with ±1mm positioning accuracy"
+    rationale "Electric system provides superior precision and speed compared to pneumatic systems"
+    verificationcriteria "Electric adjustment speed and precision measurement with load variation testing"
+    status approved
+    reqtype functional
+    owner "Electric Control Team"
+    safetylevel ASIL-A
+    implements ref function ExecuteElectricHeightAdjustment
+    when ref config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem
+
+    def requirement REQ_HEIGHT_002_1
+      name "Electric Motor Speed Control"
+      description "THE electric motor control system SHALL maintain consistent speed regardless of load variations up to maximum weight capacity"
+      rationale "Consistent performance under varying loads ensures predictable user experience"
+      verificationcriteria "Motor speed consistency testing under different load conditions"
+      status approved
+      reqtype functional
+      owner "Motor Control Team"
+      safetylevel ASIL-A
+      implements ref function ControlElectricMotorSpeed
+      when ref config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem
+
+    def requirement REQ_HEIGHT_002_2
+      name "Electric Control Input Processing"
+      description "WHEN electric control buttons are pressed THE system SHALL respond within 50ms with smooth motor acceleration"
+      rationale "Fast response with smooth acceleration provides superior user experience"
+      verificationcriteria "Input response timing and acceleration profile measurement"
+      status approved
+      reqtype functional
+      owner "Electric Input Team"
+      implements ref function ProcessElectricControlInput
+      when ref config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem
+
+  def requirement REQ_HEIGHT_003
+    name "Memory Position Management"
+    description "THE memory system SHALL store and recall height positions with ±0.5mm accuracy and 2-second recall time"
+    rationale "Precise memory recall enables personalized chair configuration and user convenience"
+    verificationcriteria "Memory position accuracy and recall timing verification across multiple users"
+    status approved
+    reqtype functional
+    owner "Memory Management Team"
+    implements ref function ManageMemoryPositions
+    when ref config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem
+
+  def requirement REQ_HEIGHT_004
+    name "Position Status Display"
+    description "THE position display SHALL show current height within ±1mm accuracy and update every 100ms during adjustment"
+    rationale "Real-time position feedback enables precise user control and confidence in system operation"
+    verificationcriteria "Display accuracy and update rate verification during dynamic adjustment"
+    status approved
+    reqtype interface
+    owner "Display Systems Team"
+    implements ref function DisplayPositionStatus
+    when ref config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem
+
+  def requirement REQ_HEIGHT_005
+    name "Gas Cylinder Pressure Monitoring"
+    description "THE pressure monitoring system SHALL detect pressure anomalies within 200ms and maintain pressure readings accurate to ±2%"
+    rationale "Rapid anomaly detection and accurate monitoring ensure safe pneumatic system operation"
+    verificationcriteria "Pressure monitoring accuracy and anomaly detection timing verification"
+    status approved
+    reqtype safety
+    owner "Pressure Monitoring Team"
+    safetylevel ASIL-A
+    implements ref function MonitorGasCylinderPressure
+    when ref config c_CoreChairFeatures_HeightAdjustmentSystem_PneumaticSystem_CylinderType

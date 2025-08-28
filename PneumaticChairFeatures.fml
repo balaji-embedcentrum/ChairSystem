@@ -1,0 +1,342 @@
+use productline HeightAdjustableChairProductLine
+
+hdef featureset HeightAdjustableChairFeatures
+  name "Height Adjustable Chair Feature Set"
+  description "Comprehensive feature model for height adjustable chair system with pneumatic and electric actuation options covering ergonomic support, safety mechanisms, and user comfort features"
+  owner "Chair Product Engineering Team"
+  tags "features", "height-adjustable-chair", "pneumatic", "electric", "ergonomic-design", "safety"
+  listedfor ref productline HeightAdjustableChairProductLine
+
+  def feature CoreChairFeatures mandatory
+    name "Core Chair Functionality"
+    description "Essential chair functionality including base structure, seating, and basic adjustment mechanisms"
+    owner "Core Systems Team"
+    tags "core-function", "structural", "basic-adjustment"
+    safetylevel ASIL-A
+
+    def feature ChairBase mandatory
+      name "Chair Base System"
+      description "Foundation structure including wheels, gas cylinder mount, and stability mechanisms"
+      owner "Base Engineering Team"
+      tags "base-structure", "stability", "mobility"
+      safetylevel ASIL-A
+
+      def feature WheelSystem mandatory
+        name "Wheel and Caster System"
+        description "Mobility system with wheels and swivel casters"
+        owner "Mobility Team"
+        tags "wheels", "casters", "mobility"
+
+      def feature BaseStabilization mandatory
+        name "Five-Point Base Stabilization"
+        description "Five-arm base design for optimal stability and weight distribution"
+        owner "Stability Engineering Team"
+        tags "stability", "weight-distribution", "five-point"
+
+    def feature HeightAdjustmentSystem mandatory
+      name "Height Adjustment System"
+      description "Chair height adjustment mechanism with multiple actuation options"
+      owner "Height Adjustment Systems Team"
+      tags "height-adjustment", "actuation", "vertical-positioning"
+      safetylevel ASIL-A
+
+      def feature PneumaticSystem alternative
+        name "Pneumatic Height Adjustment System"
+        description "Gas cylinder-based height adjustment mechanism with pressure control"
+        owner "Pneumatic Systems Team"
+        tags "pneumatic", "height-adjustment", "gas-cylinder", "pressure-control"
+        safetylevel ASIL-A
+
+        def feature CylinderType alternative
+          name "Standard Gas Cylinder"
+          description "High-pressure gas cylinder for smooth height adjustment"
+          owner "Cylinder Engineering Team"
+          tags "gas-cylinder", "pressure", "height-adjustment"
+          safetylevel ASIL-A
+
+        def feature HighPerformanceCylinderType alternative
+          name "High Performance Gas Cylinder"
+          description "Premium gas cylinder with enhanced durability and smoother operation"
+          owner "Premium Cylinder Team"
+          tags "premium", "gas-cylinder", "high-performance"
+          safetylevel ASIL-A
+
+        def feature ControlMechanism alternative
+          name "Pneumatic Control System"
+          description "Control interface for pneumatic height adjustment"
+          owner "Control Systems Team"
+          tags "control", "pneumatic-interface"
+
+          def feature BasicLeverControl mandatory
+            name "Basic Lever Control"
+            description "Standard lever-based control for height adjustment"
+            owner "Basic Control Team"
+            tags "lever", "basic-control"
+
+          def feature QuickReleaseControl optional
+            name "Quick Release Enhancement"
+            description "Additional quick-release mechanism for rapid adjustment"
+            owner "Quick Release Team"
+            tags "quick-release", "rapid-adjustment"
+
+      def feature ElectricSystem alternative
+        name "Electric Height Adjustment System"
+        description "Motor-driven height adjustment with electronic control and memory settings"
+        owner "Electric Systems Team"
+        tags "electric", "motor-driven", "electronic-control", "memory-settings"
+        safetylevel ASIL-A
+
+        def feature MotorType alternative
+          name "Standard Electric Motor"
+          description "DC motor for precise height adjustment with moderate speed"
+          owner "Motor Engineering Team"
+          tags "dc-motor", "electric", "precise-adjustment"
+          safetylevel ASIL-A
+
+        def feature HighSpeedMotorType alternative
+          name "High Speed Electric Motor"
+          description "High-speed motor for rapid height adjustment"
+          owner "High Speed Motor Team"
+          tags "high-speed", "rapid-adjustment", "electric-motor"
+          safetylevel ASIL-A
+
+        def feature ControlInterface alternative
+          name "Electric Control Interface"
+          description "User interface for electric height adjustment"
+          owner "Control Interface Team"
+          tags "control-interface", "electric-control"
+
+          def feature BasicButtonControl mandatory
+            name "Basic Button Control"
+            description "Simple up/down button control for electric height adjustment"
+            owner "Basic Control Team"
+            tags "button-control", "up-down", "basic"
+
+          def feature AdvancedDigitalControl optional
+            name "Advanced Digital Control"
+            description "Digital control panel with memory presets and position display"
+            owner "Advanced Control Team"
+            tags "digital-control", "memory-presets", "position-display", "advanced"
+
+        def feature MemorySystem alternative
+          name "Memory System"
+          description "Position memory storage system"
+          owner "Memory System Team"
+          tags "memory", "position-storage"
+
+          def feature SingleUserMemory mandatory
+            name "Single User Memory"
+            description "Memory storage for one user height preference"
+            owner "Single Memory Team"
+            tags "single-user", "memory", "preference-storage"
+
+          def feature MultiUserMemory optional
+            name "Multi-User Memory System"
+            description "Memory storage for multiple user height preferences"
+            owner "Multi Memory Team"
+            tags "multi-user", "memory-system", "multiple-preferences"
+
+    def feature SeatingSystem mandatory
+      name "Seat and Backrest System"
+      description "Primary seating surface and backrest with ergonomic design"
+      owner "Seating Engineering Team"
+      tags "seating", "ergonomic", "comfort"
+      safetylevel ASIL-A
+
+      def feature SeatPadding mandatory
+        name "Seat Cushioning System"
+        description "Comfort padding and support for extended sitting"
+        owner "Comfort Engineering Team"
+        tags "padding", "cushioning", "comfort"
+
+      def feature BackrestSupport mandatory
+        name "Backrest Support System"
+        description "Back support with ergonomic contours"
+        owner "Ergonomic Design Team"
+        tags "backrest", "ergonomic", "back-support"
+
+  def feature ErgonomicFeatures mandatory
+    name "Advanced Ergonomic Features"
+    description "Enhanced ergonomic support systems for improved comfort and posture"
+    owner "Ergonomic Engineering Team"
+    tags "ergonomic", "comfort", "posture-support"
+    safetylevel ASIL-A
+
+    def feature LumbarSupport optional
+      name "Adjustable Lumbar Support"
+      description "Lower back support with adjustment capabilities"
+      owner "Lumbar Support Team"
+      tags "lumbar", "back-support", "adjustable"
+
+      def feature LumbarAdjustment or
+        name "Manual Lumbar Adjustment"
+        description "Manual adjustment mechanism for lumbar support positioning"
+        owner "Manual Adjustment Team"
+        tags "manual", "lumbar-adjustment"
+
+      def feature AutomaticLumbar or
+        name "Automatic Lumbar Adjustment"
+        description "Automated lumbar positioning based on user posture"
+        owner "Automation Team"
+        tags "automatic", "posture-sensing"
+
+    def feature ArmrestSystem optional
+      name "Armrest Support System"
+      description "Arm support with multiple adjustment options"
+      owner "Armrest Engineering Team"
+      tags "armrest", "arm-support", "adjustment"
+
+      def feature ArmrestHeight or
+        name "Height-Adjustable Armrests"
+        description "Vertical adjustment capability for armrests"
+        owner "Height Adjustment Team"
+        tags "height-adjustable", "vertical-adjustment"
+
+      def feature ArmrestWidth or
+        name "Width-Adjustable Armrests"
+        description "Horizontal adjustment capability for armrest spacing"
+        owner "Width Adjustment Team"
+        tags "width-adjustable", "horizontal-adjustment"
+
+      def feature FixedArmrests or
+        name "Fixed Position Armrests"
+        description "Non-adjustable armrests for basic support"
+        owner "Fixed Design Team"
+        tags "fixed", "basic-support"
+
+    def feature TiltMechanism optional
+      name "Seat Tilt Mechanism"
+      description "Tilt adjustment for seat angle and reclining"
+      owner "Tilt Engineering Team"
+      tags "tilt", "reclining", "angle-adjustment"
+
+      def feature TiltTension mandatory
+        name "Tilt Tension Control"
+        description "Adjustable tension for tilt resistance"
+        owner "Tension Control Team"
+        tags "tension", "resistance", "adjustable"
+
+      def feature TiltLock mandatory
+        name "Tilt Lock Mechanism"
+        description "Locking mechanism to secure tilt position"
+        owner "Lock Mechanism Team"
+        tags "lock", "position-control", "security"
+
+  def feature SafetyFeatures mandatory
+    name "Safety and Stability Systems"
+    description "Essential safety mechanisms and stability features for secure operation"
+    owner "Safety Engineering Team"
+    tags "safety", "stability", "security", "compliance"
+    safetylevel ASIL-A
+
+    def feature SystemSpecificSafety alternative
+      name "Pneumatic Safety Features"
+      description "Safety mechanisms specific to pneumatic height adjustment systems"
+      owner "Pneumatic Safety Team"
+      tags "pneumatic-safety", "pressure-relief", "gas-cylinder-safety"
+      safetylevel ASIL-A
+
+      def feature PressureRelief mandatory
+        name "Standard Pressure Relief System"
+        description "Safety mechanism to prevent over-pressurization of gas cylinder"
+        owner "Pressure Safety Team"
+        tags "pressure-relief", "safety", "over-pressure-protection"
+        safetylevel ASIL-A
+
+      def feature AdvancedPressureRelief optional
+        name "Advanced Pressure Relief System"
+        description "Multi-stage pressure relief with monitoring and alerts"
+        owner "Advanced Pressure Team"
+        tags "multi-stage", "pressure-monitoring", "advanced-safety"
+        safetylevel ASIL-A
+
+    def feature ElectricSafety alternative
+      name "Electric Safety Features"
+      description "Safety mechanisms specific to electric height adjustment systems"
+      owner "Electric Safety Team"
+      tags "electric-safety", "overload-protection", "electrical-safety"
+      safetylevel ASIL-A
+
+      def feature OverloadProtection mandatory
+        name "Motor Overload Protection"
+        description "Circuit protection to prevent motor damage from overload conditions"
+        owner "Overload Protection Team"
+        tags "overload-protection", "motor-protection", "circuit-safety"
+        safetylevel ASIL-A
+
+      def feature EmergencyStop mandatory
+        name "Emergency Stop Function"
+        description "Immediate stop capability for electric motor in emergency situations"
+        owner "Emergency Stop Team"
+        tags "emergency-stop", "immediate-stop", "safety-shutdown"
+        safetylevel ASIL-A
+
+      def feature PowerFailureSafety mandatory
+        name "Power Failure Safety"
+        description "Safe operation and position retention during power loss"
+        owner "Power Safety Team"
+        tags "power-failure", "position-retention", "backup-safety"
+        safetylevel ASIL-A
+
+    def feature UniversalSafety alternative
+      name "Universal Safety Features"
+      description "Safety features common to all height adjustment systems"
+      owner "Universal Safety Team"
+      tags "universal-safety", "common-safety", "general-protection"
+      safetylevel ASIL-A
+
+      def feature WeightLimit mandatory
+        name "Weight Capacity Management"
+        description "Design specifications and warnings for maximum weight capacity"
+        owner "Weight Engineering Team"
+        tags "weight-limit", "capacity", "structural-integrity"
+        safetylevel ASIL-A
+
+      def feature StabilityControl mandatory
+        name "Anti-Tip Stability Control"
+        description "Mechanisms to prevent chair tipping and ensure stability"
+        owner "Stability Control Team"
+        tags "anti-tip", "stability", "balance"
+        safetylevel ASIL-A
+
+  def feature MaterialFeatures mandatory
+    name "Material and Finish Options"
+    description "Various material choices and finish options for customization"
+    owner "Materials Engineering Team"
+    tags "materials", "finish", "customization"
+
+    def feature UpholsteryOptions or
+      name "Fabric Upholstery"
+      description "Breathable fabric covering options"
+      owner "Fabric Team"
+      tags "fabric", "breathable", "upholstery"
+
+    def feature LeatherOptions or
+      name "Leather Upholstery"
+      description "Premium leather covering options"
+      owner "Leather Team"
+      tags "leather", "premium", "upholstery"
+
+    def feature MeshOptions or
+      name "Mesh Back Support"
+      description "Breathable mesh material for back support"
+      owner "Mesh Design Team"
+      tags "mesh", "breathable", "back-support"
+
+    def feature ColorOptions or
+      name "Color Customization"
+      description "Multiple color choices for chair components"
+      owner "Color Design Team"
+      tags "color", "customization", "aesthetics"
+
+      def feature StandardColors mandatory
+        name "Standard Color Palette"
+        description "Basic color options for mass production"
+        owner "Standard Design Team"
+        tags "standard", "basic-colors"
+
+      def feature CustomColors mandatory
+        name "Custom Color Options"
+        description "Extended color palette for premium configurations"
+        owner "Custom Design Team"
+        tags "custom", "premium", "extended-palette"

@@ -1,0 +1,66 @@
+use block ControlPanel
+use block ChairControlUnit
+use block MotorControlModule
+use block PositionSensor
+use signal HeightAdjustUpSignal
+use signal EmergencyStopSignal
+use message MotorOnCommand
+use message CurrentPositionFeedback
+use message MotorOffCommand
+use configset ElectricChairVariantConfig
+
+hdef sequenceset ElectricHeightAdjustmentSequence
+  name "Electric Height Adjustment Sequence"
+  description "Sequence diagram illustrating the message flow for adjusting the chair height upwards using the electric motor system."
+  owner "Electric Systems Integration Team"
+  safetylevel ASIL-A
+  tags "sequence", "electric-height-adjustment", "motor-control"
+
+  // Main sequence for adjusting height up
+  def sequence SEQ_ADJUST_UP_001
+    from ref block ControlPanel
+    to ref block ChairControlUnit
+    flow ref signal HeightAdjustUpSignal
+    description "User presses the 'Up' button on the control panel."
+
+  def sequence SEQ_ADJUST_UP_002
+    from ref block ChairControlUnit
+    to ref block MotorControlModule
+    flow ref message MotorOnCommand
+    description "Control unit commands the motor module to start driving the motor."
+
+  // Loop fragment for continuous position monitoring during adjustment
+  def fragment PositionMonitoringLoop
+    fragmenttype loop
+    condition "While target height not reached"
+
+    def sequence SEQ_ADJUST_UP_003
+      from ref block PositionSensor
+      to ref block ChairControlUnit
+      flow ref message CurrentPositionFeedback
+      description "Position sensor continuously sends current height data to the control unit."
+
+  def sequence SEQ_ADJUST_UP_004
+    from ref block ChairControlUnit
+    to ref block MotorControlModule
+    flow ref message MotorOffCommand
+    description "Once target height is reached, control unit commands the motor module to stop."
+
+  // Alternative fragment for an emergency stop event
+  def fragment EmergencyStopScenario
+    fragmenttype alt
+    condition "Emergency Stop is activated"
+
+    def sequence SEQ_EMERGENCY_STOP_001
+      from ref block ControlPanel
+      to ref block ChairControlUnit
+      flow ref signal EmergencyStopSignal
+      description "User activates the emergency stop function."
+
+    def sequence SEQ_EMERGENCY_STOP_002
+      from ref block ChairControlUnit
+      to ref block MotorControlModule
+      flow ref message MotorOffCommand
+      description "Control unit immediately sends a stop command to the motor module, overriding any other operation."
+
+  when ref config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem

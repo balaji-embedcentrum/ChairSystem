@@ -1,0 +1,139 @@
+use functionset ChairSystemFunctions
+
+hdef requirementset CustomizationRequirements
+  name "Chair Customization and Material Requirements"
+  description "Requirements for material selection, color configuration, upholstery options, and configuration compatibility validation"
+  owner "Customization Requirements Team"
+  tags "customization", "materials", "color-configuration", "upholstery", "compatibility"
+
+  def requirement REQ_CUSTOM_001
+    name "Upholstery Selection Processing"
+    description "THE upholstery selection system SHALL process material choices and configure chair accordingly within 2 seconds"
+    rationale "Quick material processing enables efficient customization workflow and immediate visual feedback"
+    verificationcriteria "Material selection processing time and configuration accuracy verification"
+    status approved
+    reqtype functional
+    owner "Materials Team"
+    implements ref function SelectMaterialOptions
+    when ref config c_MaterialFeatures
+
+    def requirement REQ_CUSTOM_001_1
+      name "Material Compatibility Validation"
+      description "WHEN upholstery material is selected THE system SHALL verify compatibility with selected chair features"
+      rationale "Material compatibility verification prevents incompatible combinations and ensures product quality"
+      verificationcriteria "Compatibility validation accuracy with material and feature combination testing"
+      status approved
+      reqtype functional
+      owner "Materials Team"
+      implements ref function SelectMaterialOptions
+      when ref config c_MaterialFeatures
+
+    def requirement REQ_CUSTOM_001_2
+      name "Material Quality Assurance"
+      description "THE selected upholstery material SHALL meet durability standards for 50,000 use cycles minimum"
+      rationale "Durability standards ensure long-term material performance and customer satisfaction"
+      verificationcriteria "Material durability testing and cycle count verification"
+      status approved
+      reqtype non-functional
+      owner "Materials Team"
+      implements ref function SelectMaterialOptions
+      when ref config c_MaterialFeatures
+
+  def requirement REQ_CUSTOM_002
+    name "Color Configuration Processing"
+    description "THE color configuration system SHALL validate color combinations and apply settings with accurate color reproduction"
+    rationale "Accurate color configuration ensures customer expectations are met and visual appeal is maintained"
+    verificationcriteria "Color accuracy measurement and combination validation across different materials"
+    status approved
+    reqtype functional
+    owner "Color Design Team"
+    implements ref function CustomizeColorScheme
+    when ref config c_MaterialFeatures_ColorOptions
+
+    def requirement REQ_CUSTOM_002_1
+      name "Color Consistency Standards"
+      description "THE color reproduction SHALL maintain ΔE ≤ 2.0 color difference across different chair components"
+      rationale "Color consistency standards ensure professional appearance and visual harmony"
+      verificationcriteria "Color difference measurement and consistency verification across component materials"
+      status approved
+      reqtype non-functional
+      owner "Color Design Team"
+      implements ref function CustomizeColorScheme
+      when ref config c_MaterialFeatures_ColorOptions
+
+    def requirement REQ_CUSTOM_002_2
+      name "Color Fade Resistance"
+      description "THE selected colors SHALL maintain color integrity for minimum 5 years under normal office lighting conditions"
+      rationale "Fade resistance ensures long-term appearance quality and customer satisfaction"
+      verificationcriteria "Accelerated fade testing and color retention verification"
+      status approved
+      reqtype non-functional
+      owner "Color Design Team"
+      implements ref function CustomizeColorScheme
+      when ref config c_MaterialFeatures_ColorOptions
+
+  def requirement REQ_CUSTOM_003
+    name "Configuration Compatibility Validation"
+    description "THE compatibility validation system SHALL verify all selected features are functionally compatible and alert users to conflicts"
+    rationale "Compatibility validation prevents ordering incompatible feature combinations and ensures product functionality"
+    verificationcriteria "Compatibility rule verification and conflict detection accuracy testing"
+    status approved
+    reqtype functional
+    owner "System Integration Team"
+    implements ref function SynchronizeSystemComponents
+    when ref config c_CoreChairFeatures
+
+    def requirement REQ_CUSTOM_003_1
+      name "Feature Interaction Analysis"
+      description "WHEN multiple features are selected THE system SHALL analyze interactions and provide optimization recommendations"
+      rationale "Interaction analysis helps users make informed decisions and optimize chair configuration"
+      verificationcriteria "Interaction analysis accuracy and recommendation effectiveness verification"
+      status approved
+      reqtype functional
+      owner "Ergonomic Optimization Team"
+      implements ref function OptimizeErgonomicSettings
+      when ref config c_ErgonomicFeatures
+
+    def requirement REQ_CUSTOM_003_2
+      name "Configuration Documentation"
+      description "THE system SHALL generate complete configuration documentation including specifications and assembly instructions"
+      rationale "Complete documentation ensures proper assembly and configuration verification"
+      verificationcriteria "Documentation completeness and accuracy verification"
+      status approved
+      reqtype functional
+      owner "Maintenance Management Team"
+      implements ref function ManageMaintenanceSchedule
+      when ref config c_CoreChairFeatures
+
+  def requirement REQ_CUSTOM_004
+    name "Material Performance Standards"
+    description "ALL chair materials SHALL meet fire safety standards ANSI/BIFMA X5.7 and environmental standards GREENGUARD Gold"
+    rationale "Material standards ensure user safety and environmental responsibility"
+    verificationcriteria "Fire safety and environmental certification verification for all materials"
+    status approved
+    reqtype safety
+    owner "Materials Team"
+    implements ref function SelectMaterialOptions
+    when ref config c_MaterialFeatures
+
+  def requirement REQ_CUSTOM_005
+    name "Customization Database Management"
+    description "THE customization system SHALL maintain accurate inventory of available options and real-time availability status"
+    rationale "Accurate inventory management prevents ordering unavailable options and ensures delivery commitments"
+    verificationcriteria "Inventory accuracy and real-time status verification"
+    status approved
+    reqtype system
+    owner "Maintenance Management Team"
+    implements ref function ManageMaintenanceSchedule
+    when ref config c_CoreChairFeatures
+
+  def requirement REQ_CUSTOM_006
+    name "User Preference Storage"
+    description "THE system SHALL store user customization preferences and enable quick reordering of previous configurations"
+    rationale "Preference storage improves user experience and enables efficient repeat ordering"
+    verificationcriteria "Preference storage accuracy and retrieval verification"
+    status approved
+    reqtype functional
+    owner "Memory Management Team"
+    implements ref function ManageMemoryPositions
+    when ref config c_CoreChairFeatures_HeightAdjustmentSystem_ElectricSystem
