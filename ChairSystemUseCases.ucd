@@ -1,46 +1,211 @@
 use functionset ChairSystemFunctions
-use featureset HeightAdjustableChairFeatures
+use featureset PneumaticChairFeatures
 
-hdef usecaseset ChairSystemUseCases
+hdef usecase ChairSystemUseCases
   name "Height Adjustable Chair Use Cases"
-  description """
-    Use case model describing interactions between users and the height adjustable chair system,
-    covering all major functionalities from adjustment to maintenance.
-    """
+  description "Use case model describing interactions between users and the height adjustable chair system covering all major functionalities from adjustment to maintenance with proper actor relationships"
   owner "Systems Engineering Team"
-  tags "use-cases", "chair-system", "user-interactions"
+  tags "use-cases", "chair-system", "user-interactions", "pneumatic-electric"
 
-  def actor User
+  def actor ChairUser
     name "Chair User"
-    description "Primary user of the chair, interacts with adjustment and comfort features."
+    description "Primary user of the chair who interacts with adjustment and comfort features for daily use"
+    owner "User Experience Team"
+    tags "primary-user", "chair-operation", "comfort-adjustment"
     actortype primary
 
   def actor MaintenanceTechnician
     name "Maintenance Technician"
-    description "Secondary actor responsible for maintenance, diagnostics, and resets."
+    description "Technical specialist responsible for chair maintenance, diagnostics, and system resets"
+    owner "Maintenance Team"
+    tags "maintenance", "diagnostics", "system-reset", "technical-support"
+    actortype primary
+
+  def actor SafetyInspector
+    name "Safety Inspector"
+    description "Safety professional who validates chair safety systems and compliance"
+    owner "Safety Team"
+    tags "safety-validation", "compliance", "inspection", "quality-assurance"
+    actortype primary
+
+  def actor SystemAdministrator
+    name "System Administrator"
+    description "Administrator responsible for chair system configuration and management"
+    owner "Systems Administration Team"
+    tags "system-config", "administration", "management"
     actortype secondary
 
-  def usecase AdjustChairHeight
-    name "Adjust Chair Height"
-    description "User adjusts the vertical height of the chair using either pneumatic or electric controls and can manage saved position presets."
-    associated ref actor User
-    includes ref function ExecutePneumaticHeightAdjustment
-    includes ref function ExecuteElectricHeightAdjustment
-    includes ref function ManageMemoryPositions
+  def actor ChairControlSystem
+    name "Chair Control System"
+    description "Electronic control system that manages chair functions and safety monitoring"
+    owner "Control Systems Team"
+    tags "control-system", "automation", "safety-monitoring"
+    actortype secondary
 
-  def usecase ConfigureErgonomics
-    name "Configure Ergonomic Settings"
-    description "User adjusts various ergonomic features for optimal comfort, including lumbar, armrests, and seat tilt."
-    associated ref actor User
-    includes ref function AdjustLumbarSupport
-    includes ref function ControlArmrestHeight
-    includes ref function ControlArmrestWidth
-    includes ref function ManageTiltMechanism
+  def usecase UC_001
+    name "Initiate Chair System"
+    description "User initiates chair system operation and initialization"
+    from ref actor ChairUser
+    to ref function InitializeChairSystem
+    connection associated
 
-  def usecase PerformMaintenance
-    name "Perform Chair Maintenance"
-    description "Technician performs diagnostics, resets, and manages the maintenance schedule."
-    associated ref actor MaintenanceTechnician
-    includes ref function PerformSafetyDiagnostics
-    includes ref function ExecuteFactoryReset
-    includes ref function ManageMaintenanceSchedule
+  def usecase UC_002
+    name "Execute Pneumatic Height Adjustment"
+    description "User performs height adjustment using pneumatic system"
+    from ref actor ChairUser
+    to ref function ExecutePneumaticHeightAdjustment
+    connection associated
+
+  def usecase UC_003
+    name "Monitor Pneumatic Pressure"
+    description "System monitors gas cylinder pressure during adjustment"
+    from ref function ExecutePneumaticHeightAdjustment
+    to ref function MonitorGasCylinderPressure
+    connection includes
+
+  def usecase UC_004
+    name "Process Pneumatic Control Input"
+    description "System processes user input for pneumatic control"
+    from ref function ExecutePneumaticHeightAdjustment
+    to ref function ProcessPneumaticControlInput
+    connection includes
+
+  def usecase UC_005
+    name "Execute Electric Height Adjustment"
+    description "User performs height adjustment using electric system"
+    from ref actor ChairUser
+    to ref function ExecuteElectricHeightAdjustment
+    connection associated
+
+  def usecase UC_006
+    name "Control Electric Motor Speed"
+    description "System controls motor speed during electric adjustment"
+    from ref function ExecuteElectricHeightAdjustment
+    to ref function ControlElectricMotorSpeed
+    connection includes
+
+  def usecase UC_007
+    name "Manage Memory Positions"
+    description "User manages saved position presets for electric system"
+    from ref actor ChairUser
+    to ref function ManageMemoryPositions
+    connection associated
+
+  def usecase UC_008
+    name "Adjust Lumbar Support"
+    description "User adjusts lumbar support for ergonomic comfort"
+    from ref actor ChairUser
+    to ref function AdjustLumbarSupport
+    connection associated
+
+  def usecase UC_009
+    name "Process Lumbar Input"
+    description "System processes lumbar adjustment input"
+    from ref function AdjustLumbarSupport
+    to ref function ProcessLumbarInput
+    connection includes
+
+  def usecase UC_010
+    name "Control Armrest Height"
+    description "User adjusts armrest height for optimal positioning"
+    from ref actor ChairUser
+    to ref function ControlArmrestHeight
+    connection associated
+
+  def usecase UC_011
+    name "Control Armrest Width"
+    description "User adjusts armrest width for comfort"
+    from ref actor ChairUser
+    to ref function ControlArmrestWidth
+    connection associated
+
+  def usecase UC_012
+    name "Manage Tilt Mechanism"
+    description "User controls seat tilt functionality"
+    from ref actor ChairUser
+    to ref function ManageTiltMechanism
+    connection associated
+
+  def usecase UC_013
+    name "Adjust Tilt Tension"
+    description "User adjusts tilt tension for preferred resistance"
+    from ref function ManageTiltMechanism
+    to ref function AdjustTiltTension
+    connection includes
+
+  def usecase UC_014
+    name "Engage Tilt Lock"
+    description "User locks tilt position at desired angle"
+    from ref function ManageTiltMechanism
+    to ref function EngageTiltLock
+    connection includes
+
+  def usecase UC_015
+    name "Monitor Stability System"
+    description "System continuously monitors chair stability"
+    from ref actor ChairControlSystem
+    to ref function MonitorStabilitySystem
+    connection associated
+
+  def usecase UC_016
+    name "Detect Pressure Faults"
+    description "System detects pneumatic pressure anomalies"
+    from ref actor ChairControlSystem
+    to ref function DetectPressureFaults
+    connection associated
+
+  def usecase UC_017
+    name "Perform Safety Diagnostics"
+    description "Technician executes comprehensive safety system diagnostics"
+    from ref actor MaintenanceTechnician
+    to ref function PerformSafetyDiagnostics
+    connection associated
+
+  def usecase UC_018
+    name "Execute Factory Reset"
+    description "Technician resets chair to factory default settings"
+    from ref actor MaintenanceTechnician
+    to ref function ExecuteFactoryReset
+    connection associated
+
+  def usecase UC_019
+    name "Manage Maintenance Schedule"
+    description "Technician manages preventive maintenance scheduling"
+    from ref actor MaintenanceTechnician
+    to ref function ManageMaintenanceSchedule
+    connection associated
+
+  def usecase UC_020
+    name "Select Material Options"
+    description "User or administrator configures material preferences"
+    from ref actor SystemAdministrator
+    to ref function SelectMaterialOptions
+    connection associated
+
+  def usecase UC_021
+    name "Customize Color Scheme"
+    description "User personalizes chair color and aesthetic options"
+    from ref actor ChairUser
+    to ref function CustomizeColorScheme
+    connection associated
+
+  def usecase UC_022
+    name "Validate Safety Systems"
+    description "Safety inspector validates chair safety compliance"
+    from ref actor SafetyInspector
+    to ref function PerformSafetyDiagnostics
+    connection associated
+
+  def usecase UC_023
+    name "Monitor Weight Capacity"
+    description "System monitors user weight within safe operating limits"
+    from ref actor ChairControlSystem
+    to ref function MonitorWeightCapacity
+    connection associated
+
+  def usecase UC_024
+    name "Synchronize System Components"
+    description "System coordinates all chair subsystems"
+    from ref actor ChairControlSystem
+    to ref function SynchronizeSystemComponents
+    connection associated
